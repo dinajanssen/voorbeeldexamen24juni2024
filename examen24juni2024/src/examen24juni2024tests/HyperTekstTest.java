@@ -59,7 +59,7 @@ class HyperTekstTest {
 		char[] myArray = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
 		int count = hpl.getTekstueleVoorstellingLength(myArray);
 		assertEquals(7, count);
-		char[] expected = {'_', 'H', 'e', 'l', 'l', 'o', '_', '7', '8', '9'};
+		char[] expected = {'_', 'H', 'a', 'l', 'l', 'o', '_', '7', '8', '9'};
 		assertArrayEquals(myArray, expected);
 		
 	}
@@ -78,21 +78,21 @@ class HyperTekstTest {
 	}
 	@Test
 	void testEqualsContent() {
-		assertFalse(hpl.equals(el));
+		assertFalse(hpl.equalsContent(el));
 		
 		TekstElement el2 = new TekstElement("Hello");
-		assertTrue(el.equals(el2));
+		assertTrue(el.equalsContent(el2));
 		
 		TekstElement el3 = new TekstElement("ola");
-		assertFalse(el.equals(el3));
+		assertFalse(el.equalsContent(el3));
 		
 		Hyperlink hpl2 = new Hyperlink("Hallo");
-		assertTrue(hpl.equals(hpl2));
+		assertTrue(hpl.equalsContent(hpl2));
 		hpl2.addDoelElement(el);
-		assertFalse(hpl.equals(hpl2));
+		assertFalse(hpl.equalsContent(hpl2));
 		
 		Hyperlink hpl3 = new Hyperlink("ola");
-		assertFalse(hpl.equals(hpl3));
+		assertFalse(hpl.equalsContent(hpl3));
 		
 		
 	}

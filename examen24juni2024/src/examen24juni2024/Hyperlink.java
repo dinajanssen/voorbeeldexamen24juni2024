@@ -8,7 +8,7 @@ import logicalcollections.LogicalSet;
 public class Hyperlink extends HypertekstElement {
 	/**
 	 * @peerObject
-	 * @invar | doelelement == null || doelelement.getVerwijzingen().contains(this)
+	 * @invar | doelelement == null || doelelement.verwijzingen.contains(this)
 	 */
 	HypertekstElement doelelement;
 	/**
@@ -51,7 +51,7 @@ public class Hyperlink extends HypertekstElement {
 	}
 	@Override
 	public boolean equalsContent(HypertekstElement other) {
-		return (super.equals(other) && other instanceof Hyperlink h && h.getDoelElement().equals(doelelement));
+		return (super.equalsContent(other) && other instanceof Hyperlink h && h.getDoelElement() == doelelement);
 	}
 	/**
 	 * @throws IllegalArgumentException | buffer == null
@@ -59,7 +59,7 @@ public class Hyperlink extends HypertekstElement {
 	 * @inspects | this 
 	 * @post | result == getTekstInhoud().length() + 2
 	 * @post | result <= buffer.length || Arrays.equals(buffer, old(buffer.clone()))
-	 * @post | result > buffer.length || Arrays.equals(buffer, result, buffer.length, old(buffer.clone()), result+2, buffer.length)
+	 * @post | result > buffer.length || Arrays.equals(buffer, result, buffer.length, old(buffer.clone()), result, buffer.length)
 	 * @post | result > buffer.length || Arrays.equals(buffer, 0, result, ("_" + getTekstInhoud()+ "_").toCharArray() , 0, result)
 	 * 
 	 */
@@ -71,7 +71,7 @@ public class Hyperlink extends HypertekstElement {
 		if (buffer.length >= tekstinhoud.length() +2) {
 			buffer[0] = '_';
 			tekstinhoud.getChars(0, tekstinhoud.length(), buffer, 1);
-			buffer[tekstinhoud.length()] = '_';
+			buffer[tekstinhoud.length()+1] = '_';
 		}
 		return tekstinhoud.length()+2;
 	}

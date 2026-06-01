@@ -56,17 +56,17 @@ public abstract class HypertekstElement {
 	 * @pre | getDocument() != null 
 	 * @mutates_properties | getDocument(), getDocument().getElementen()
 	 * @post | getDocument() == null
-	 * @post | getDocument().getElementen().equals(LogicalList.minus(old(getDocument().getElementen()), this))
+	 * @post | old(getDocument()).getElementen().equals(LogicalList.minus(old(getDocument().getElementen()), this))
 	 * 
 	 */
 	public void removeDocument() {
-		doc = null;
 		doc.elementen.remove(this);
+		doc = null;
 			
 	}
 	
 	public boolean equalsContent(HypertekstElement other) {
-		return other.getTekstInhoud().equals(tekstinhoud);
+		return other.getTekstInhoud() == tekstinhoud; 
 	}
 	/**
 	 * @throws IllegalArgumentException | buffer == null

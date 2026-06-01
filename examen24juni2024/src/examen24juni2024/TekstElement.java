@@ -17,7 +17,7 @@ public class TekstElement extends HypertekstElement {
 
 	@Override
 	public boolean equalsContent(HypertekstElement other) {
-		return (other instanceof TekstElement && super.equals(other));
+		return (other instanceof TekstElement && super.equalsContent(other));
 	}
 	/**
 	 * Behavioral subtyping: de postconditie mag in de subklasse nooit zwakker worden gemaakt, 
